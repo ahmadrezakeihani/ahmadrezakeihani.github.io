@@ -59,7 +59,7 @@ const CV = {
         { when: "2025", title: "Featured article, <i>Molecular Psychiatry</i>" },
         { when: "2023", title: "Nominee, International BCI Award", where: "Graz, Austria" },
         { when: "2022", title: "Valedictorian, School of Medicine", where: "Tehran University of Medical Sciences" },
-        { when: "2019&ndash;2021", title: "Selected member, Iran's National Elites Foundation research projects" },
+        { when: "2019&ndash;2021", title: "Selected project, National Elites Foundation research projects" },
         { when: "2020&ndash;2021", title: "Second place, national MRI brain-age prediction challenge", where: "National Brain Mapping Laboratory" },
         { when: "2017, 2019", title: "First rank, PhD entrance and comprehensive examinations" }
       ]
