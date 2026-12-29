@@ -22,7 +22,7 @@ My current central research question: Can we build an individualized computation
   briefBio: `
     By day, a junior scientist trying to understand the brain's mysteries. By night, a
     self-proclaimed mad student who believes curiosity is the ultimate reagent. I thrive
-    between "What if?" and "Why not?", and when I am not buried in data I merge computational
+    between "What if?" and "Why not?", and when I am not buried in data, I merge computational
     neuroscience with quirky ideas. The work straddles stupidity, genius, and "Are we sure?"
     &mdash; spoiler: usually no.
 
