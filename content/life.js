@@ -80,7 +80,7 @@ And being like a KID who finds joy in the simplest things!
 },
 
 {
-  question: "Is there a God",
+  question: "Is there a God?",
   answer: `
 Yes. 
   `
