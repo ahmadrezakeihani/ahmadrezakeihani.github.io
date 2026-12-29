@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Helvetica Neue", Arial, Helvetica, sans-serif;
   --size: 11pt;              /* body text size. 10pt is tighter, 12pt roomier */
   --measure: 740px;          /* how wide the column of text may become        */
   --link: #0645ad;           /* the blue of every link                        */
@@ -56,6 +56,39 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 p { margin: 0 0 0.9rem; }
 p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   JUSTIFIED TEXT
+   Body text on every page is justified, so both edges of the column are
+   straight. Word-breaking is switched on as well, because justified text in a
+   narrow column looks gappy without it.
+
+   To go back to a ragged right edge, change "justify" to "left" below.
+   To keep justification but stop words being broken with a hyphen, change
+   "auto" to "manual".
+   -------------------------------------------------------------------------- */
+
+main p,
+main .pubs li,
+main figcaption {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Headings, the name block, dates and rows of links stay as they are: these
+   are short single lines, and justifying them would stretch them oddly. */
+.identity p,
+.elsewhere,
+.more,
+.row .when,
+h1, h2, h3 {
+  text-align: left;
+  hyphens: manual;
+}
 
 img { max-width: 100%; height: auto; display: block; }
 
