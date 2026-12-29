@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Ahmadreza Keihani — design only. No text lives in this file.
+   --------------------------------------------------------------------------
+   If you want to change how the site LOOKS, the five lines in the block
+   immediately below are the only ones you need. Everything after them is
+   layout plumbing you can ignore.
+   ========================================================================== */
+
+:root {
+  --font: "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --size: 11pt;              /* body text size. 10pt is tighter, 12pt roomier */
+  --measure: 740px;          /* how wide the column of text may become        */
+  --link: #0645ad;           /* the blue of every link                        */
+  --rule: #d9d9d9;           /* the colour of the thin dividing lines         */
+}
+
+/* To use an elegant serif instead of Helvetica, replace the --font line above
+   with this one:
+   --font: "Times New Roman", Times, Georgia, serif;                          */
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: var(--size);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.2rem 1.5rem 4rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(6, 69, 173, 0.28);
+}
+a:hover { border-bottom-color: var(--link); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+p { margin: 0 0 0.9rem; }
+p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   JUSTIFIED TEXT
+   Body text on every page is justified, so both edges of the column are
+   straight. Word-breaking is switched on as well, because justified text in a
+   narrow column looks gappy without it.
+
+   To go back to a ragged right edge, change "justify" to "left" below.
+   To keep justification but stop words being broken with a hyphen, change
+   "auto" to "manual".
+   -------------------------------------------------------------------------- */
+
+main p,
+main .pubs li,
+main figcaption {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Headings, the name block, dates and rows of links stay as they are: these
+   are short single lines, and justifying them would stretch them oddly. */
+.identity p,
+.elsewhere,
+.more,
+.row .when,
+h1, h2, h3 {
+  text-align: left;
+  hyphens: manual;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  color: #000;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+h1 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+
+h2 {
+  font-size: 1.08rem;
+  margin: 2.4rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 { font-size: 1rem; margin-bottom: 0.1rem; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus {
+  left: 1rem; top: 0.6rem; z-index: 20;
+  background: #fff; color: #000;
+  padding: 0.5rem 0.8rem; border: 1px solid #000;
+}
+
+/* ==========================================================================
+   Masthead
+   ========================================================================== */
+
+.masthead { margin-bottom: 1.8rem; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+.nav a { border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: var(--link); }
+.nav a[aria-current="page"] {
+  color: #000;
+  font-weight: 700;
+  border-bottom-color: #000;
+}
+
+/* ==========================================================================
+   Identity block (home page)
+   ========================================================================== */
+
+.identity {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.6rem;
+  align-items: start;
+  margin-bottom: 1.6rem;
+}
+.identity img { border: 1px solid var(--rule); }
+.identity .name { font-weight: 700; }
+.identity p { margin-bottom: 0.6rem; }
+.elsewhere { font-size: 0.95rem; }
+.elsewhere a { margin-right: 0.9rem; white-space: nowrap; }
+
+/* ==========================================================================
+   Dated rows — news, CV entries
+   ========================================================================== */
+
+.rows { border-top: 1px solid var(--rule); }
+
+.row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0 1.3rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.row .when { color: #000; }
+.row .what > :last-child { margin-bottom: 0; }
+.row .where { color: #000; }
+.row .note { font-size: 0.95rem; }
+
+.more { margin-top: 0.9rem; font-size: 0.95rem; }
+
+/* ==========================================================================
+   Publications
+   ========================================================================== */
+
+.pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pubs li {
+  padding: 0.7rem 0 0.7rem 1.9rem;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.pubs li::before {
+  content: attr(data-n) ".";
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+}
+.pubs b { font-weight: 700; }
+.pubs i { font-style: italic; }
+
+/* ==========================================================================
+   Projects  (the structure kept from the previous version)
+   ========================================================================== */
+
+.project {
+  padding-top: 1.6rem;
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+.project:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+.project .when { margin-bottom: 0.15rem; }
+.project h2 {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.3rem;
+  font-size: 1.14rem;
+}
+.project .side { margin-bottom: 0.7rem; }
+
+figure { margin: 1.3rem 0; }
+figure img { border: 1px solid var(--rule); }
+figcaption {
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+  border: 1px solid var(--rule);
+}
+
+.embed {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+.embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.linkrow {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  font-size: 0.95rem;
+}
+.linkrow li { margin: 0; }
+
+/* Click a figure to see it full size */
+.zoomable { cursor: zoom-in; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+.lightbox img { max-height: 90vh; max-width: 100%; border: 1px solid var(--rule); }
+.lightbox button {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Life page — a short exchange
+   ========================================================================== */
+
+.exchange { border-top: 1px solid var(--rule); }
+.exchange > div {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.exchange h3 { margin-bottom: 0.4rem; }
+
+/* ==========================================================================
+   Small pieces
+   ========================================================================== */
+
+.lede { margin-bottom: 1.4rem; }
+
+.download {
+  display: inline-block;
+  border: 1px solid var(--link);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.95rem;
+}
+.download:hover { background: #f4f7fd; }
+
+.contact { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.contact li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0 1.3rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sitefoot {
+  margin-top: 3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Narrow screens
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .identity { grid-template-columns: 1fr; gap: 1rem; }
+  .identity img { width: 168px; }
+  .row, .contact li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .row .when { font-weight: 700; }
+}
+
+@media print {
+  .nav, .sitefoot, video, .embed { display: none; }
+  a { color: #000; border: 0; }
+  .page { max-width: none; padding: 0; }
+}
